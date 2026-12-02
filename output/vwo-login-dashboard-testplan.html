@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VWO Login Dashboard Test Plan</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --panel: #ffffff;
+        --heading: #1b2430;
+        --text: #2d3748;
+        --muted: #5c687a;
+        --line: #dfe7f2;
+        --primary: #1c4b82;
+        --secondary: #eaf2ff;
+        --success: #1f8f5f;
+        --warning: #c77800;
+        --danger: #b42318;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 32px auto;
+        background: var(--panel);
+        padding: 40px 48px;
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 30px rgba(22, 35, 52, 0.05);
+      }
+
+      h1, h2, h3 { color: var(--heading); margin-top: 0; }
+      h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-size: 22px;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 8px;
+        margin-top: 28px;
+      }
+      h3 { font-size: 18px; margin-top: 18px; }
+
+      .subtitle {
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        background: var(--secondary);
+        border: 1px solid var(--line);
+        padding: 18px;
+        margin-bottom: 24px;
+      }
+
+      .meta div strong { display: block; color: var(--heading); }
+
+      .section {
+        margin-top: 24px;
+      }
+
+      ul, ol { padding-left: 22px; }
+      li { margin: 6px 0; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+
+      th, td {
+        border: 1px solid var(--line);
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #eef4ff;
+        color: var(--heading);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .high { background: #fef3c7; color: #92400e; }
+      .medium { background: #dbeafe; color: #1d4ed8; }
+      .low { background: #dcfce7; color: #166534; }
+
+      @media (max-width: 768px) {
+        .page { padding: 24px 18px; }
+        h1 { font-size: 26px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>VWO Login Dashboard Test Plan</h1>
+      <div class="subtitle">Test plan aligned to the VWO Login Dashboard Product Requirements Document (PRD)</div>
+
+      <div class="meta">
+        <div><strong>Product:</strong> VWO Login Dashboard</div>
+        <div><strong>Platform:</strong> Web application at app.vwo.com</div>
+        <div><strong>Version:</strong> PRD-based release candidate</div>
+        <div><strong>Document Owner:</strong> QA / Product Engineering</div>
+      </div>
+
+      <section class="section">
+        <h2>1. Objective</h2>
+        <p>
+          The objective of this test plan is to validate that the VWO login dashboard provides a secure,
+          accessible, responsive, and user-friendly authentication experience that aligns with the Product
+          Requirements Document. Testing will verify successful login, password recovery, validation behavior,
+          enterprise readiness, and compliance with security and accessibility expectations.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>2. Scope</h2>
+        <p>The scope includes the following areas:</p>
+        <ul>
+          <li>Primary login flow using email and password</li>
+          <li>Remember me functionality and session management</li>
+          <li>Forgot password and password recovery flow</li>
+          <li>Input validation and real-time field feedback</li>
+          <li>Responsive experience across desktop, tablet, and mobile</li>
+          <li>Light and dark mode support</li>
+          <li>Accessibility features including keyboard navigation and screen reader support</li>
+          <li>Multi-factor authentication (2FA) support</li>
+          <li>Enterprise SSO integration readiness</li>
+          <li>Security checks for HTTPS, rate limiting, and secure session handling</li>
+          <li>Performance and scalability under expected load conditions</li>
+          <li>Analytics tracking and user onboarding flows after successful authentication</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>3. Inclusions</h2>
+        <ul>
+          <li>Functional testing of login, validation, reset, and onboarding paths</li>
+          <li>Security testing for authentication, session, and data protections</li>
+          <li>Accessibility validation for keyboard and assistive technology support</li>
+          <li>Cross-browser and responsive UI validation</li>
+          <li>Performance validation for page load time and concurrent login scenarios</li>
+          <li>Regression validation for new builds and security patches</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>4. Test Environments</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Environment</th>
+              <th>Purpose</th>
+              <th>Platform / Browser</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Development</td>
+              <td>Feature validation during build and internal review</td>
+              <td>Latest Chrome, Edge, Firefox</td>
+            </tr>
+            <tr>
+              <td>QA/UAT</td>
+              <td>Regression, validation, security, accessibility, and UX checks</td>
+              <td>Desktop + mobile emulation; major browsers</td>
+            </tr>
+            <tr>
+              <td>Staging</td>
+              <td>Pre-production confirmation of login workflow and performance</td>
+              <td>Production-like configuration, restricted access</td>
+            </tr>
+            <tr>
+              <td>Production</td>
+              <td>Final smoke validation and release checks</td>
+              <td>Supported browsers and devices</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>5. Test Strategy</h2>
+        <p>
+          The strategy combines functional, security, UX, accessibility, performance, and regression testing.
+          Testing will be risk-based, prioritizing authentication and session security first, followed by the
+          user experience and enterprise feature readiness. The test approach includes both positive and negative
+          scenarios, boundary checks, and accessibility validation across supported devices and browsers.
+        </p>
+        <ul>
+          <li><strong>Functional:</strong> Verify login, forgot password, remember me, and SSO readiness</li>
+          <li><strong>UI/UX:</strong> Validate focus behavior, responsiveness, visual consistency, and theme support</li>
+          <li><strong>Security:</strong> Test for brute force protection, secure session creation, HTTPS enforcement, and secure storage assumptions</li>
+          <li><strong>Accessibility:</strong> Validate labels, focus order, keyboard support, and screen-reader semantics</li>
+          <li><strong>Performance:</strong> Check for page load speed under defined baselines</li>
+          <li><strong>Regression:</strong> Validate critical login path across release builds and hotfixes</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>6. Defect Reporting Procedure</h2>
+        <p>All defects must be logged with the following information:</p>
+        <ul>
+          <li>Defect ID, summary, severity, and priority</li>
+          <li>Environment, browser, OS, and device details</li>
+          <li>Steps to reproduce</li>
+          <li>Expected vs. actual result</li>
+          <li>Evidence including screenshot, console logs, and network capture if applicable</li>
+          <li>Assigned owner and status</li>
+        </ul>
+        <p>Severity levels should be classified as:</p>
+        <ul>
+          <li><span class="badge high">High</span> - Blocks login flow, security breach, or accessibility failure impacting critical tasks</li>
+          <li><span class="badge medium">Medium</span> - Impacts user confidence or core usability but can be worked around</li>
+          <li><span class="badge low">Low</span> - Minor presentation or copy issues with low business impact</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>7. Test Schedule</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Timeline</th>
+              <th>Activities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phase 1: Core Auth</td>
+              <td>Week 1</td>
+              <td>Login flow, validation rules, password reset, basic regression</td>
+            </tr>
+            <tr>
+              <td>Phase 2: UX & Accessibility</td>
+              <td>Week 2</td>
+              <td>Responsive design, keyboard support, focus, dark mode, usability checks</td>
+            </tr>
+            <tr>
+              <td>Phase 3: Enterprise & Security</td>
+              <td>Week 3</td>
+              <td>SSO readiness, session protection, rate limiting, audit readiness</td>
+            </tr>
+            <tr>
+              <td>Regression & sign-off</td>
+              <td>Week 4</td>
+              <td>Release validation, KPI review, final acceptance</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>8. Test Deliverables</h2>
+        <ul>
+          <li>Test plan document</li>
+          <li>Test cases and execution results</li>
+          <li>Defect log with severity and status</li>
+          <li>Accessibility validation report</li>
+          <li>Performance / load test summary</li>
+          <li>Final sign-off report</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>9. Entry and Exit Criteria</h2>
+        <h3>Entry Criteria</h3>
+        <ul>
+          <li>Login requirements and PRD are approved</li>
+          <li>Build is available in QA environment</li>
+          <li>Functional and technical specifications are accessible to QA</li>
+          <li>Test data, users, and accounts are available</li>
+        </ul>
+
+        <h3>Exit Criteria</h3>
+        <ul>
+          <li>All critical and high severity defects are resolved or formally accepted</li>
+          <li>All key login scenarios pass in the QA / UAT environment</li>
+          <li>Security, accessibility, and performance checks are complete</li>
+          <li>Stakeholders sign off on the build</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>10. Detailed Test Cases</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Area</th>
+              <th>Test Case</th>
+              <th>Expected Result</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TC-01</td>
+              <td>Authentication</td>
+              <td>Login using valid email and valid password</td>
+              <td>User is authenticated and redirected to the appropriate VWO dashboard or landing area</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-02</td>
+              <td>Authentication</td>
+              <td>Login with invalid password</td>
+              <td>Clear error message is displayed and login is rejected</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-03</td>
+              <td>Authentication</td>
+              <td>Login with unregistered email address</td>
+              <td>Account not found or invalid credentials message appears; no account enumeration beyond allowed messaging</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-04</td>
+              <td>Validation</td>
+              <td>Submit empty email and password fields</td>
+              <td>Validation messages appear for required fields and form is not submitted</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-05</td>
+              <td>Validation</td>
+              <td>Enter malformed email format</td>
+              <td>Format validation triggers on blur or submit; user is guided to correct the input</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-06</td>
+              <td>Validation</td>
+              <td>Enter password below security requirements</td>
+              <td>Password strength or policy indicator displays requirements and blocks weak submissions if enforced</td>
+              <td><span class="badge medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>TC-07</td>
+              <td>Password Recovery</td>
+              <td>Use forgot password link with valid email</td>
+              <td>Password recovery request is submitted and user receives guidance or confirmation message</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-08</td>
+              <td>Password Recovery</td>
+              <td>Use forgot password link with invalid email</td>
+              <td>Appropriate handling without exposing account existence; secure validation behavior</td>
+              <td><span class="badge medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>TC-09</td>
+              <td>Session</td>
+              <td>Enable remember me and reopen the app</td>
+              <td>Session persists according to configured timeout policy while still respecting security constraints</td>
+              <td><span class="badge medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>TC-10</td>
+              <td>Session</td>
+              <td>Session timeout occurs</td>
+              <td>User is logged out or prompted to reauthenticate in accordance with policy</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-11</td>
+              <td>Authentication</td>
+              <td>Attempt login repeatedly with wrong credentials</td>
+              <td>Account is throttled or rate-limited, with visible or secure handling of failed attempts</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-12</td>
+              <td>2FA / MFA</td>
+              <td>Configure or complete MFA challenge</td>
+              <td>2FA flow is triggered correctly and successful authentication requires valid second factor</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-13</td>
+              <td>SSO</td>
+              <td>Initiate enterprise SSO login flow</td>
+              <td>Request is redirected correctly and callback handling succeeds for a valid SSO session</td>
+              <td><span class="badge medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>TC-14</td>
+              <td>Accessibility</td>
+              <td>Navigate the login form using keyboard only</td>
+              <td>All inputs and actions are reachable in logical order with visible focus states and keyboard accessibility</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-15</td>
+              <td>Accessibility</td>
+              <td>Inspect form labels and screen-reader semantics</td>
+              <td>Screen readers announce correct labels, states, and error messages</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-16</td>
+              <td>Responsive UI</td>
+              <td>Open app on mobile viewport</td>
+              <td>Form is optimized for touch, readable, properly aligned, and usable without horizontal scroll</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-17</td>
+              <td>Theme</td>
+              <td>Toggle between light and dark mode</td>
+              <td>Theme switching preserves readability, contrast, and accessibility standards</td>
+              <td><span class="badge medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>TC-18</td>
+              <td>Security</td>
+              <td>Verify HTTPS enforcement and secure transmission</td>
+              <td>Login pages and sensitive flows use HTTPS with secure cookies or equivalent transport protections</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-19</td>
+              <td>Security</td>
+              <td>Validate session and token handling</td>
+              <td>Session tokens are generated and managed securely and invalid or stale sessions are rejected</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-20</td>
+              <td>Performance</td>
+              <td>Load the login page under standard network conditions</td>
+              <td>Page loads within target threshold and displays without blocking or visible layout shifts</td>
+              <td><span class="badge medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>TC-21</td>
+              <td>Performance</td>
+              <td>Simulate multiple simultaneous login attempts</td>
+              <td>Critical authentication flows remain stable without service degradation or data corruption</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+            <tr>
+              <td>TC-22</td>
+              <td>Regression</td>
+              <td>Repeat smoke flow after recent UI or auth changes</td>
+              <td>Primary login, validation, and recovery flows still perform as expected</td>
+              <td><span class="badge high">High</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>11. Test Execution</h2>
+        <p>
+          Test execution will be organized by priority and risk. Critical paths such as authentication, password
+          recovery, validation, session handling, and accessibility will be executed before release sign-off. The
+          execution results will be compared against acceptance criteria and the PRD requirements.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>12. Tools</h2>
+        <ul>
+          <li>Browser automation: Playwright</li>
+          <li>Manual exploratory testing: browser dev tools + keyboard navigation</li>
+          <li>Accessibility validation: WCAG review and browser accessibility tools</li>
+          <li>Performance testing: page load and network timing tools</li>
+          <li>Issue tracking: defect management system</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>13. Risks and Mitigations</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>Impact</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Weak authentication controls</td>
+              <td>Security breach or unauthorized access</td>
+              <td>Perform security review, validate rate limiting, session security, and MFA/SSO readiness</td>
+            </tr>
+            <tr>
+              <td>Accessibility gaps</td>
+              <td>Reduced usability and WCAG compliance risk</td>
+              <td>Keyboard testing and screen-reader validation before release</td>
+            </tr>
+            <tr>
+              <td>Performance degradation</td>
+              <td>User drop-off and poor conversion</td>
+              <td>Measure page load and login performance under expected and peak conditions</td>
+            </tr>
+            <tr>
+              <td>Cross-browser inconsistencies</td>
+              <td>Fragmented user experience</td>
+              <td>Validate on major browsers and mobile dimensions</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>14. Approvals</h2>
+        <p>This test plan should be reviewed and approved by the following stakeholders before execution sign-off:</p>
+        <ul>
+          <li>QA Lead</li>
+          <li>Product Manager</li>
+          <li>Engineering Lead</li>
+          <li>Security / Compliance Reviewer</li>
+          <li>UX / Accessibility Reviewer</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Draft Test Plan - VMO-49 | VWO Login Dashboard</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1e293b;
+        --body: #334155;
+        --muted: #64748b;
+        --line: #cbd5e1;
+        --pale: #eff6ff;
+        --navy: #163f68;
+        --warning-bg: #fff7db;
+        --warning-ink: #754c00;
+        --red-bg: #fff0ef;
+        --green-bg: #edf9f2;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #e9eef5;
+        color: var(--body);
+        font: 10pt/1.48 Arial, Helvetica, sans-serif;
+      }
+
+      main {
+        width: min(100% - 32px, 1100px);
+        margin: 24px auto;
+        padding: 38px 44px;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(15, 23, 42, .1);
+      }
+
+      h1, h2, h3 { color: var(--ink); }
+      h1 { margin: 0 0 6px; font-size: 25pt; line-height: 1.15; }
+      h2 {
+        margin: 25px 0 10px;
+        padding-bottom: 5px;
+        border-bottom: 2px solid var(--line);
+        font-size: 15pt;
+      }
+      h3 { margin: 17px 0 7px; font-size: 11pt; }
+      p { margin: 7px 0 10px; }
+      ul, ol { margin: 6px 0 10px; padding-left: 21px; }
+      li { margin: 3px 0; }
+      a { color: var(--navy); }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--navy);
+        font-size: 9pt;
+        font-weight: bold;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .subtitle { margin: 0 0 17px; color: var(--muted); font-size: 12pt; }
+      .status, .source-note, .review {
+        margin: 14px 0;
+        padding: 12px 14px;
+        border: 1px solid #e6c45f;
+        background: var(--warning-bg);
+        color: var(--warning-ink);
+      }
+      .source-note { border-color: var(--line); background: #f8fafc; color: var(--body); }
+      .review { border-color: #e99c94; background: var(--red-bg); color: #762d26; }
+
+      .brand-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 14px 0 18px;
+        padding: 12px 15px;
+        border: 1px solid var(--line);
+        background: #fbfdff;
+      }
+      .brand-mark {
+        min-width: 62px;
+        padding: 7px 9px;
+        border: 1px solid var(--line);
+        color: var(--navy);
+        font-size: 15pt;
+        font-weight: bold;
+        text-align: center;
+      }
+      .brand-card p { margin: 2px 0; }
+
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px 18px;
+        margin: 15px 0;
+        padding: 13px 15px;
+        background: var(--pale);
+        border: 1px solid var(--line);
+      }
+      .meta div { min-width: 0; }
+      .meta strong { display: block; color: var(--ink); }
+
+      table {
+        width: 100%;
+        margin: 9px 0 15px;
+        border-collapse: collapse;
+        font-size: 8.4pt;
+      }
+      th, td {
+        padding: 6px 7px;
+        border: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      th { background: #edf3fa; color: var(--ink); }
+      .scenario-table th:nth-child(1) { width: 5%; }
+      .scenario-table th:nth-child(2) { width: 6%; }
+      .scenario-table th:nth-child(3) { width: 12%; }
+      .scenario-table th:nth-child(4) { width: 49%; }
+      .scenario-table th:nth-child(5) { width: 28%; }
+      .priority { white-space: nowrap; font-weight: bold; color: var(--navy); }
+      .small { color: var(--muted); font-size: 8.5pt; }
+      .check { font-weight: bold; white-space: nowrap; }
+      .present { background: var(--green-bg); }
+      .ambiguous { background: var(--warning-bg); }
+      .missing { background: var(--red-bg); }
+      .page-break { break-before: page; page-break-before: always; }
+      .keep { break-inside: avoid; page-break-inside: avoid; }
+      .signature { height: 34px; }
+
+      @page { size: A4; margin: 15mm 13mm 16mm; }
+      @media print {
+        body { background: #fff; font-size: 9.5pt; }
+        main { width: auto; margin: 0; padding: 0; box-shadow: none; }
+        h2 { break-after: avoid; page-break-after: avoid; }
+        tr { break-inside: avoid; page-break-inside: avoid; }
+        table { font-size: 7.7pt; }
+        .status, .source-note, .review, th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        a { text-decoration: none; color: inherit; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Quality assurance · Test planning</p>
+        <h1>Draft Test Plan — VMO-49</h1>
+        <p class="subtitle">VWO Login Dashboard — Jira linkage not verified</p>
+        <div class="status">
+          <strong>Status: DRAFT — pending human review.</strong>
+          Jira returned HTTP 404 for VMO-49, including after the local token was updated. This draft is based only on the VWO Login Dashboard PRD previously supplied in this conversation. The relationship between that PRD and VMO-49 has not been confirmed. Do not treat this as ticket-approved or release sign-off.
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" aria-label="Text brand mark">VWO</div>
+          <div>
+            <strong>Company profile (provided)</strong>
+            <p>VWO, described in the supplied company profile as a Bingify product, focuses on A/B testing and website optimization and has approximately 5,000 employees.</p>
+            <p class="small">The referenced misc/company.png logo was not present in the skill folder; this text-only identification is not a substitute for the official logo.</p>
+          </div>
+        </div>
+        <div class="meta">
+          <div><strong>Product</strong>VWO Login Dashboard</div>
+          <div><strong>Ticket</strong>VMO-49 (not retrieved)</div>
+          <div><strong>Prepared</strong>17 November 2026</div>
+          <div><strong>Evidence source</strong>User-supplied PRD and skill company profile</div>
+          <div><strong>Target</strong>Web login at app.vwo.com (per PRD)</div>
+          <div><strong>Approval state</strong>Pending QA / product review</div>
+        </div>
+        <div class="source-note">
+          <strong>Source and limitation.</strong> The PRD describes VWO's login experience and states a user base of 4,000+ brands across 90 countries. These are PRD statements, not independently verified metrics. No Jira summary, description, acceptance criteria, components, linked issues, attachments, sprint, or fix version could be confirmed.
+        </div>
+      </header>
+
+      <section>
+        <h2>1. Scope &amp; Objectives</h2>
+        <p><strong>Objective:</strong> assess the login experience described in the PRD for functional correctness, recovery, security, accessibility, responsiveness, integrations, and performance. A successful test outcome means the in-scope scenarios meet approved, measurable expectations and all release-blocking defects are resolved or formally accepted by accountable stakeholders.</p>
+        <h3>In scope</h3>
+        <ul>
+          <li>Email/password authentication, input validation, clear error handling, loading states, and transition to the VWO dashboard.</li>
+          <li>Remember-me behavior, session lifetime and security, optional 2FA, and enterprise SSO (SAML/OAuth) readiness.</li>
+          <li>Forgot-password and email-based recovery, password policy/strength feedback where applicable, and safe recovery-token handling.</li>
+          <li>Registration/free-trial link, login support paths, login success/failure analytics, and the post-authentication handoff identified in the PRD.</li>
+          <li>Responsive layout, focus behavior, clickable labels, light/dark themes, keyboard and screen-reader access, and WCAG 2.1 AA expectations.</li>
+          <li>HTTPS and authentication/session protections, brute-force rate limiting, privacy/compliance considerations, page-load timing, and concurrent-load behavior.</li>
+          <li>Regression across supported browser/device combinations and changes to authentication or the login interface.</li>
+        </ul>
+        <h3>Out of scope / not specified as current-release behavior</h3>
+        <ul>
+          <li>Biometric authentication, adaptive/risk-based authentication, and progressive web app behavior; these are listed as future enhancements.</li>
+          <li>Detailed testing of the VWO experimentation product after login, beyond confirming the expected authenticated destination and handoff.</li>
+          <li>Detailed account-registration or onboarding workflows beyond validating the link/transition, because their requirements were not provided.</li>
+        </ul>
+        <p class="small">Scope is provisional until the owner confirms this PRD is the intended source for VMO-49.</p>
+      </section>
+
+      <section>
+        <h2>2. Requirement Review &amp; Gaps</h2>
+        <p>Checklist status: <strong>Present</strong> = explicit in the PRD/profile; <strong>Ambiguous</strong> = mentioned but not sufficiently measurable or specified; <strong>Missing</strong> = not provided.</p>
+        <table>
+          <thead><tr><th>Checklist item</th><th>Status</th><th>Evidence / gap</th></tr></thead>
+          <tbody>
+            <tr class="missing"><td>User story / goal</td><td class="check">❌ Missing</td><td>Vision and business objectives exist; no actor-goal-benefit user story is supplied.</td></tr>
+            <tr class="ambiguous"><td>Testable acceptance criteria</td><td class="check">⚠️ Ambiguous</td><td>Requirements and KPIs are stated, but no ticket-level pass/fail acceptance criteria or approval thresholds are defined.</td></tr>
+            <tr class="present"><td>Happy path</td><td class="check">✅ Present</td><td>Returning-user login and transition to the dashboard are described at a high level.</td></tr>
+            <tr class="ambiguous"><td>Negative / error paths</td><td class="check">⚠️ Ambiguous</td><td>Clear actionable errors are required, but exact states, wording, retry behavior, and provider-failure handling are unspecified.</td></tr>
+            <tr class="ambiguous"><td>Boundary / empty states</td><td class="check">⚠️ Ambiguous</td><td>Email format validation and password requirements are mentioned; length limits, whitespace, and boundary values are not defined.</td></tr>
+            <tr class="ambiguous"><td>State transitions</td><td class="check">⚠️ Ambiguous</td><td>Login, recovery, session timeout, 2FA, and SSO are named; detailed state diagrams and transition rules are absent.</td></tr>
+            <tr class="ambiguous"><td>Test data</td><td class="check">⚠️ Ambiguous</td><td>Account types, MFA/SSO fixtures, reset-mail access, and invalid/locked test accounts are not specified.</td></tr>
+            <tr class="missing"><td>Environment / feature flags</td><td class="check">❌ Missing</td><td>No QA/UAT URLs, configuration, supported browser versions, or rollout flags are named.</td></tr>
+            <tr class="ambiguous"><td>External dependencies</td><td class="check">⚠️ Ambiguous</td><td>SSO, social identity providers, email recovery, CDN, analytics, support, and core platform integrations are listed without ownership or test endpoints.</td></tr>
+            <tr class="missing"><td>Preconditions / setup</td><td class="check">❌ Missing</td><td>Required accounts, provider setup, seed data, and access permissions are not described.</td></tr>
+            <tr class="ambiguous"><td>Performance / load</td><td class="check">⚠️ Ambiguous</td><td>Page load under 2 seconds, 99.9% availability, and thousands of concurrent attempts are targets; measurement definitions, percentile, duration, and traffic profile are absent.</td></tr>
+            <tr class="ambiguous"><td>Security / authorization</td><td class="check">⚠️ Ambiguous</td><td>Encryption, session security, rate limits, and enterprise policy are stated; roles, exact controls, lockout policy, and audit evidence are not specified.</td></tr>
+            <tr class="present"><td>Accessibility</td><td class="check">✅ Present</td><td>WCAG 2.1 AA, screen-reader support, keyboard access, and high contrast are explicitly referenced; detailed conformance criteria remain to be agreed.</td></tr>
+            <tr class="missing"><td>Internationalization / localization</td><td class="check">❌ Missing</td><td>No supported languages, locale behavior, or localized validation/error requirements are provided.</td></tr>
+            <tr class="ambiguous"><td>Audit / logging / observability</td><td class="check">⚠️ Ambiguous</td><td>Login analytics and enterprise audit requirements are mentioned; event schema, retention, privacy, and alert thresholds are absent.</td></tr>
+            <tr class="present"><td>Regression impact</td><td class="check">✅ Present</td><td>Regression testing after fixes and updates is required.</td></tr>
+            <tr class="missing"><td>Backward compatibility / migration</td><td class="check">❌ Missing</td><td>No legacy-session, account migration, or compatibility requirements are described.</td></tr>
+            <tr class="ambiguous"><td>Mobile / responsive / browser matrix</td><td class="check">⚠️ Ambiguous</td><td>Responsive/mobile behavior is required; exact devices, browsers, and breakpoints are not listed.</td></tr>
+            <tr class="missing"><td>Rollback / feature-flag behavior</td><td class="check">❌ Missing</td><td>Release, rollback, and staged rollout expectations are not supplied.</td></tr>
+            <tr class="ambiguous"><td>Unambiguous wording / defined terms</td><td class="check">⚠️ Ambiguous</td><td>Terms such as optional MFA, SSO readiness, password strength, remembered credentials, and “immediate” access need operational definitions.</td></tr>
+            <tr class="ambiguous"><td>Mockups / designs</td><td class="check">⚠️ Ambiguous</td><td>The existing login interface is described and linked, but approved design assets and target UI states are not attached.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Gaps &amp; Questions for the author</h3>
+        <ol>
+          <li>Is VMO-49 the ticket for the VWO Login Dashboard PRD? Please provide the correct Jira key or confirm this source mapping.</li>
+          <li>What are the ticket summary, user story, and approved, observable acceptance criteria? Which requirement is being changed?</li>
+          <li>Which login, recovery, SSO, social-login, and MFA modes are included in this release, and which are optional or excluded?</li>
+          <li>What are the password policy, field length limits, email normalization rules, lockout/throttling thresholds, and exact error-state expectations?</li>
+          <li>What are the recovery-token expiry, one-time-use, resend, and account-enumeration requirements?</li>
+          <li>What are the session timeout, remember-me lifetime, cookie/token attributes, logout invalidation, and concurrent-session rules?</li>
+          <li>Which account roles, organizations, and authorization restrictions must be covered?</li>
+          <li>Which browsers, OS versions, screen sizes, languages, and accessibility conformance criteria are supported?</li>
+          <li>What QA/staging environments, feature flags, test accounts, email access, SSO/IdP tenants, and test-data setup are available?</li>
+          <li>How are the 2-second load target, 99.9% availability, and “thousands” of concurrent users measured (network profile, percentile, duration, workload, and region)?</li>
+          <li>What analytics events and audit records are required, and what are their privacy, retention, and alerting rules?</li>
+          <li>What are the exact design references, registration/support destinations, post-login destination, deployment/rollback plan, sprint, fix version, and linked dependencies?</li>
+        </ol>
+      </section>
+
+      <section class="page-break">
+        <h2>3. Test Scenarios</h2>
+        <p>Risk priorities: <strong>P0</strong> release-blocking authentication/security; <strong>P1</strong> core UX, recovery, accessibility, integration; <strong>P2</strong> lower-risk compatibility, analytics, or additional coverage. Scenarios below are proposed from the PRD, not Jira acceptance criteria.</p>
+        <table class="scenario-table">
+          <thead><tr><th>ID</th><th>Priority</th><th>Type</th><th>Scenario / expected outcome</th><th>Maps to</th></tr></thead>
+          <tbody>
+            <tr><td>TS-01</td><td class="priority">P0</td><td>Positive</td><td>Open the login page over HTTPS. Confirm the branded login form and its required controls render, the initial focus follows the approved design, and the page is usable without script or asset errors.</td><td>FR: login interface; HTTPS; auto-focus; loading states</td></tr>
+            <tr><td>TS-02</td><td class="priority">P0</td><td>Positive</td><td>Submit valid registered email and password. Confirm authentication succeeds, a secure session is established, and the user reaches the correct VWO dashboard destination.</td><td>FR: primary authentication; core-platform integration; returning-user journey</td></tr>
+            <tr><td>TS-03</td><td class="priority">P0</td><td>Negative</td><td>Submit incorrect password and unknown email. Confirm sign-in is denied, feedback is clear/actionable and does not expose sensitive details or permit unintended account enumeration.</td><td>FR: error handling; security; error-recovery flow</td></tr>
+            <tr><td>TS-04</td><td class="priority">P0</td><td>Negative / boundary</td><td>Submit empty fields, whitespace-only values, malformed email, and values at approved minimum/maximum lengths. Confirm validation is timely and no invalid request authenticates.</td><td>FR: real-time validation; email verification; boundary criteria (open)</td></tr>
+            <tr><td>TS-05</td><td class="priority">P0</td><td>Negative / security</td><td>Send repeated failed login attempts in the approved test environment. Confirm rate limiting/throttling follows the approved threshold, responses remain safe, and authorized recovery remains possible.</td><td>FR: rate limiting; security; risk mitigation</td></tr>
+            <tr><td>TS-06</td><td class="priority">P0</td><td>Positive / state</td><td>Enable Remember Me and revisit within the approved persistence period. Confirm intended session continuity without exposing credentials or violating session policy.</td><td>Existing feature: Remember Me; session management</td></tr>
+            <tr><td>TS-07</td><td class="priority">P0</td><td>Boundary / security</td><td>Allow a session to expire and attempt to use the prior session. Confirm reauthentication is required per policy and expired/revoked tokens cannot access protected content.</td><td>FR: configurable timeout; secure session token management</td></tr>
+            <tr><td>TS-08</td><td class="priority">P0</td><td>Negative / security</td><td>Inspect authentication traffic and session handling in approved test conditions. Confirm HTTPS enforcement, no password in URL/log output, and secure cookie/token protections meet the approved security design.</td><td>Technical: encryption; HTTPS; session security; OWASP</td></tr>
+            <tr><td>TS-09</td><td class="priority">P1</td><td>Positive</td><td>Request password recovery for a registered account. Confirm the expected confirmation, email delivery, secure reset link, and ability to set a policy-compliant new password.</td><td>FR: forgot password; email-based recovery</td></tr>
+            <tr><td>TS-10</td><td class="priority">P1</td><td>Negative / boundary</td><td>Exercise recovery with malformed/unknown email, expired or reused reset link, and weak/over-limit new password. Confirm safe messaging and enforcement of approved token and password rules.</td><td>FR: password management; error handling; security (details open)</td></tr>
+            <tr><td>TS-11</td><td class="priority">P0</td><td>Positive / negative</td><td>Complete optional MFA with valid and invalid second factors. Confirm MFA is required when configured, failed challenges do not authenticate, and any approved recovery path is secure.</td><td>FR: optional 2FA; enhanced security (enrollment/recovery open)</td></tr>
+            <tr><td>TS-12</td><td class="priority">P1</td><td>Positive / negative</td><td>Start enterprise SSO for a configured organizational account. Validate successful SAML/OAuth callback, invalid/expired response handling, and safe cancellation/error recovery.</td><td>FR: enterprise SSO; third-party protocols</td></tr>
+            <tr><td>TS-13</td><td class="priority">P2</td><td>Positive / negative</td><td>If enabled for the release, sign in with Google/Microsoft and exercise denied consent, provider error, and cancellation. Confirm only approved identity-provider responses are accepted.</td><td>FR: optional social login</td></tr>
+            <tr><td>TS-14</td><td class="priority">P1</td><td>Positive</td><td>Use the free-trial/registration link from login. Confirm it leads to the approved signup destination and the login page remains recoverable if navigation is cancelled.</td><td>Existing feature: registration link; new-user journey</td></tr>
+            <tr><td>TS-15</td><td class="priority">P1</td><td>Positive / UI</td><td>Switch between light and dark modes. Confirm selection changes the complete login surface and all text, fields, errors, focus indicators, and controls remain legible.</td><td>Existing announcement: light/dark modes; theme support</td></tr>
+            <tr><td>TS-16</td><td class="priority">P1</td><td>Positive / accessibility</td><td>Navigate the entire page using keyboard only. Confirm logical order, visible focus, operation of links/checkbox/buttons, and no keyboard trap.</td><td>FR: keyboard navigation; WCAG 2.1 AA</td></tr>
+            <tr><td>TS-17</td><td class="priority">P1</td><td>Positive / accessibility</td><td>Use screen-reader support to inspect form names, required state, validation errors, loading state, and authentication outcome. Confirm labels are associated and error/status announcements are meaningful.</td><td>FR: ARIA/screen-reader support; clickable labels; loading states</td></tr>
+            <tr><td>TS-18</td><td class="priority">P1</td><td>Accessibility</td><td>Check text/control contrast, zoom/reflow, and high-contrast mode against the approved WCAG 2.1 AA criteria. Verify no meaning depends on color alone.</td><td>FR: high contrast; accessibility standards</td></tr>
+            <tr><td>TS-19</td><td class="priority">P1</td><td>Responsive</td><td>Use representative supported mobile/tablet viewports and touch input. Confirm fields and actions are operable, content remains readable, and no required action is hidden or blocked.</td><td>FR: responsive design; touch-friendly controls (device matrix open)</td></tr>
+            <tr><td>TS-20</td><td class="priority">P1</td><td>Integration / positive</td><td>After authentication, confirm the handoff preserves the intended organization/account context and reaches the personalized dashboard; verify prior activity context only where specified.</td><td>FR: VWO core platform; returning-user journey; recent activity</td></tr>
+            <tr><td>TS-21</td><td class="priority">P1</td><td>Integration / negative</td><td>Simulate unavailable authentication, email, SSO, or core-platform dependencies. Confirm loading state, safe failure feedback, retry/recovery path, and no partial authenticated state.</td><td>FR: integrations; loading/error handling (exact behavior open)</td></tr>
+            <tr><td>TS-22</td><td class="priority">P1</td><td>Analytics / privacy</td><td>Exercise successful and failed logins and verify required analytics events are recorded accurately without passwords, tokens, or unnecessary personal data.</td><td>FR: success/failure analytics; GDPR/privacy requirements</td></tr>
+            <tr><td>TS-23</td><td class="priority">P1</td><td>Support</td><td>Follow login-assistance/customer-support path from relevant error/recovery states. Confirm the route is available and does not expose credentials or recovery secrets.</td><td>FR: customer-support integration; error-recovery flow</td></tr>
+            <tr><td>TS-24</td><td class="priority">P1</td><td>Performance</td><td>Measure login-page load under an agreed standard connection and clean-cache condition. Validate the PRD target of less than 2 seconds using an agreed timing metric and repeatable run count.</td><td>NFR: page load under 2 seconds (measurement definition open)</td></tr>
+            <tr><td>TS-25</td><td class="priority">P1</td><td>Load / resilience</td><td>Run an approved load profile of concurrent login attempts (PRD says thousands) and monitor response time, error rate, throttling, and stability without production accounts or harmful traffic.</td><td>NFR: concurrency/scalability; rate limiting; performance-risk mitigation</td></tr>
+            <tr><td>TS-26</td><td class="priority">P1</td><td>Availability</td><td>Review the agreed availability measurement/monitoring evidence against the 99.9% target over its defined observation period; verify alerting/incident process where in scope.</td><td>NFR: 99.9% uptime; monitoring and alerting (period/scope open)</td></tr>
+            <tr><td>TS-27</td><td class="priority">P2</td><td>Compatibility / regression</td><td>Repeat the P0 smoke flow and critical recovery/accessibility checks on the approved browser, OS, and viewport matrix after changes to authentication or the login UI.</td><td>FR: browser/device compatibility; regression testing</td></tr>
+            <tr><td>TS-28</td><td class="priority">P1</td><td>Compliance</td><td>Review data handling in login, recovery, and analytics flows against approved GDPR/CCPA retention, consent, deletion, and audit requirements; verify evidence in the designated environment.</td><td>NFR: GDPR/CCPA; enterprise audit requirements (details open)</td></tr>
+            <tr><td>TS-29</td><td class="priority">P2</td><td>Usability</td><td>Review field labels, blur-time validation, loading feedback, actionable errors, brand consistency, and announcement content for clarity and visible completion feedback.</td><td>FR: UX, visual design, validation, success confirmation</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>4. Test Data &amp; Environment</h2>
+        <ul>
+          <li><strong>Accounts:</strong> approved QA accounts for a valid standard login, invalid credentials, MFA-enabled user, enterprise SSO user, and recovery flow. No real user passwords or production secrets in test evidence.</li>
+          <li><strong>Recovery:</strong> controlled test mailbox and reset links covering valid, expired, and consumed states, once policy is confirmed.</li>
+          <li><strong>Data boundaries:</strong> approved email and password samples for empty, malformed, whitespace, minimum, maximum, and policy-invalid inputs. Exact boundaries remain an author question.</li>
+          <li><strong>Integrations:</strong> non-production SSO/SAML/OAuth and optional Google/Microsoft test configuration; analytics and support test endpoints if available.</li>
+          <li><strong>Environment:</strong> QA/UAT or staging with production-like auth settings, HTTPS, approved feature flags, and isolated accounts. Environment URLs and configuration were not supplied.</li>
+          <li><strong>Browsers/devices:</strong> matrix to be confirmed by product/engineering; include representative desktop and mobile browsers/devices once supported versions are identified.</li>
+          <li><strong>Performance:</strong> approved load-test environment and traffic profile; do not generate load against production without explicit authorization.</li>
+          <li><strong>Company/product context:</strong> VWO is described in the provided materials as an A/B testing/website optimization product; the PRD identifies app.vwo.com as the login entry point.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Risks &amp; Assumptions</h2>
+        <table>
+          <thead><tr><th>Risk / assumption</th><th>Impact</th><th>Response / confirmation needed</th></tr></thead>
+          <tbody>
+            <tr><td>Jira VMO-49 content was not accessible (HTTP 404).</td><td>Plan may not cover the intended ticket.</td><td>Confirm the key/site/permissions or provide ticket content; do not approve this mapping until confirmed.</td></tr>
+            <tr><td>This draft uses the previously supplied VWO Login Dashboard PRD.</td><td>PRD could be broader or unrelated to VMO-49.</td><td>Product owner confirms source mapping and narrows in-scope behaviors.</td></tr>
+            <tr><td>Several security, timeout, password, and error rules lack numeric/observable definitions.</td><td>Pass/fail results may vary by tester.</td><td>Obtain approved policy values and acceptance criteria before execution.</td></tr>
+            <tr><td>External identity, email, analytics, and support integrations need test tenants.</td><td>Integration coverage may be blocked or rely on stubs.</td><td>Provide owners, non-production endpoints, test identities, and failure simulation approach.</td></tr>
+            <tr><td>Load and availability targets lack measurement methodology.</td><td>Results may be incomparable or not release-decision grade.</td><td>Agree workload, region, duration, percentile, SLO window, and responsible performance team.</td></tr>
+            <tr><td>Logo asset is unavailable in the skill folder.</td><td>PDF does not carry an official graphic mark.</td><td>Provide misc/company.png or approved brand asset; no logo was fabricated.</td></tr>
+            <tr><td>Supported browsers/locales and rollout/rollback details are absent.</td><td>Compatibility and release risk may be missed.</td><td>Confirm support matrix, localization, feature flags, and rollback criteria.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Assumptions for this draft only:</strong> the prior PRD is intended as the planning source; app.vwo.com is the login entry point; referenced capabilities are release candidates as stated, not proof they are implemented. Each assumption requires owner confirmation.</p>
+      </section>
+
+      <section>
+        <h2>6. Entry / Exit Criteria</h2>
+        <h3>Entry</h3>
+        <ul>
+          <li>Correct Jira ticket and approved acceptance criteria are available; product confirms the PRD-to-ticket relationship.</li>
+          <li>QA build and environment access are available, with approved test accounts, recovery mailbox, and test IdP configuration as applicable.</li>
+          <li>Password/session/rate-limit policies, supported browser matrix, accessibility baseline, and performance measurement profile are agreed.</li>
+          <li>Test data and required integrations are available; security/performance activities have explicit environment authorization.</li>
+        </ul>
+        <h3>Exit</h3>
+        <ul>
+          <li>All P0 scenarios pass; all planned P1 scenarios are executed or have documented, approved exceptions.</li>
+          <li>No unresolved release-blocking authentication, data-protection, session, or accessibility defect remains, unless formally accepted by accountable owners.</li>
+          <li>Load/page performance evidence is compared against approved definitions; failed runs and limitations are documented.</li>
+          <li>Defects, risks, test evidence, untested scope, and remaining gaps are reported; QA, product, engineering, security, and accessibility owners provide required sign-off.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Resource Allocation</h2>
+        <p>Named people and effort were not provided. Proposed responsibilities require confirmation.</p>
+        <table>
+          <thead><tr><th>Role</th><th>Proposed responsibility</th><th>Allocation</th></tr></thead>
+          <tbody>
+            <tr><td>QA owner</td><td>Coordinate scenarios, execution, evidence, defect triage, and sign-off summary.</td><td>To be assigned</td></tr>
+            <tr><td>Product owner</td><td>Confirm ticket mapping, acceptance criteria, scope, and open business questions.</td><td>Review / decision points</td></tr>
+            <tr><td>Engineering / platform</td><td>Provide build/environment, test data, session/auth behavior, and integration support.</td><td>As needed</td></tr>
+            <tr><td>Security / compliance</td><td>Confirm authentication, rate limiting, privacy, and audit expectations.</td><td>Focused review</td></tr>
+            <tr><td>Accessibility / UX</td><td>Confirm WCAG and visual/interaction acceptance criteria.</td><td>Focused review</td></tr>
+            <tr><td>Performance owner</td><td>Agree and execute authorized load profile and performance measurements.</td><td>Focused test window</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>8. Timelines, Sprint Details &amp; Execution</h2>
+        <p>No sprint, fix version, dates, or Jira schedule could be confirmed. The PRD proposes phases; the sequence below is a planning outline, not a committed calendar.</p>
+        <table>
+          <thead><tr><th>Phase (from PRD)</th><th>Planned focus</th><th>Schedule</th></tr></thead>
+          <tbody>
+            <tr><td>Phase 1 — Core authentication</td><td>Login, validation, errors, password recovery, core security checks.</td><td>Dates / sprint TBD</td></tr>
+            <tr><td>Phase 2 — Enhanced UX</td><td>Responsive design, accessibility, validation feedback, loading and theme behavior.</td><td>Dates / sprint TBD</td></tr>
+            <tr><td>Phase 3 — Enterprise</td><td>SSO/MFA readiness, security/audit, analytics and monitoring integrations.</td><td>Dates / sprint TBD</td></tr>
+            <tr><td>Regression and review</td><td>Risk-based P0/P1 regression, defect review, evidence, human approval.</td><td>Dates / sprint TBD</td></tr>
+          </tbody>
+        </table>
+        <h3>Defect reporting</h3>
+        <p>Record issue ID, summary, priority/severity, environment/browser/device, reproducible steps, expected and actual results, evidence, owner, and status. Treat authentication bypass, credential/session exposure, and inability to access accounts as release-blocking pending security/product triage. Final severity definitions and tracking system are not specified in the source materials.</p>
+      </section>
+
+      <section>
+        <h2>9. PRD Success Metrics to Review</h2>
+        <table>
+          <thead><tr><th>Metric stated in PRD</th><th>Target stated</th><th>Measurement detail still needed</th></tr></thead>
+          <tbody>
+            <tr><td>Login success rate</td><td>95%+</td><td>Eligible attempts, exclusions, time window, and reporting source.</td></tr>
+            <tr><td>Login page load</td><td>Under 2 seconds</td><td>Navigation/load metric, percentile, network/device profile, cache state, and run count.</td></tr>
+            <tr><td>User satisfaction</td><td>90%+</td><td>Survey instrument, sample size, timing, and definition of satisfied.</td></tr>
+            <tr><td>Availability</td><td>99.9%</td><td>Service boundary, SLO window, maintenance exclusions, and monitoring source.</td></tr>
+            <tr><td>Concurrent login attempts</td><td>Thousands</td><td>Exact concurrency, ramp, duration, workload, acceptable error/latency thresholds.</td></tr>
+            <tr><td>Login support tickets</td><td>20% reduction</td><td>Baseline, attribution, comparison period, and ticket categorization.</td></tr>
+            <tr><td>Security incidents</td><td>Zero successful brute force/unauthorized access</td><td>Detection window, monitoring coverage, and incident evidence.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>10. Approval Record</h2>
+        <p>Approval is pending. This document is a draft and must not be treated as final until the human review gate is completed.</p>
+        <table>
+          <thead><tr><th>Reviewer</th><th>Name</th><th>Decision / comments</th><th>Date</th></tr></thead>
+          <tbody>
+            <tr><td>QA Lead</td><td></td><td class="signature"></td><td></td></tr>
+            <tr><td>Product Manager</td><td></td><td class="signature"></td><td></td></tr>
+            <tr><td>Engineering Lead</td><td></td><td class="signature"></td><td></td></tr>
+            <tr><td>Security / Compliance</td><td></td><td class="signature"></td><td></td></tr>
+            <tr><td>UX / Accessibility</td><td></td><td class="signature"></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="review">
+        <h2>HUMAN REVIEW GATE — Required</h2>
+        <ul>
+          <li><strong>I assumed:</strong> the earlier user-supplied VWO Login Dashboard PRD is the intended planning source for VMO-49. This mapping is not verified.</li>
+          <li><strong>I could not confirm:</strong> the Jira summary/body/acceptance criteria, attachments, components, linked issues, sprint, fix version, ticket ownership, or whether the ticket is accessible to this account.</li>
+          <li><strong>Open questions blocking sign-off:</strong> confirm the correct Jira key and PRD mapping; answer or disposition the author questions in Section 2; supply environments, data, feature scope, and measurable acceptance thresholds.</li>
+          <li><strong>Brand asset:</strong> misc/company.png was not found. Supply the official asset if the approved PDF must include a graphic logo.</li>
+        </ul>
+        <p><strong>QA/Product owner:</strong> approve or edit this draft before it is considered approved or execution is treated as complete.</p>
+      </section>
+
+      <footer class="small">
+        Draft prepared from user-provided materials only. Jira issue content was unavailable; no Jira acceptance criteria have been fabricated.
+      </footer>
+    </main>
+  </body>
+</html>
